@@ -1419,6 +1419,7 @@ Transform:
   - {fileID: 7638826304180618350}
   - {fileID: 8491042666741974417}
   - {fileID: 2030863928290766729}
+  - {fileID: 1560058912671182148}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!54 &1246153206815714900
@@ -7393,6 +7394,96 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   SkidTrailPrefab: {fileID: 400000, guid: 4b6aa99de5d21424eab6ae279f31475b, type: 3}
   skidParticles: {fileID: 4960289172119195269}
+--- !u!1001 &2302247641807316886
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 1201834900730299755}
+    m_Modifications:
+    - target: {fileID: 744584157087484626, guid: 5759803d02ac5764b9ce296c7e61f097,
+        type: 3}
+      propertyPath: m_LocalScale.x
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 744584157087484626, guid: 5759803d02ac5764b9ce296c7e61f097,
+        type: 3}
+      propertyPath: m_LocalScale.y
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 744584157087484626, guid: 5759803d02ac5764b9ce296c7e61f097,
+        type: 3}
+      propertyPath: m_LocalScale.z
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 744584157087484626, guid: 5759803d02ac5764b9ce296c7e61f097,
+        type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -13.82206
+      objectReference: {fileID: 0}
+    - target: {fileID: 744584157087484626, guid: 5759803d02ac5764b9ce296c7e61f097,
+        type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.042999983
+      objectReference: {fileID: 0}
+    - target: {fileID: 744584157087484626, guid: 5759803d02ac5764b9ce296c7e61f097,
+        type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -3.7978916
+      objectReference: {fileID: 0}
+    - target: {fileID: 744584157087484626, guid: 5759803d02ac5764b9ce296c7e61f097,
+        type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 744584157087484626, guid: 5759803d02ac5764b9ce296c7e61f097,
+        type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 744584157087484626, guid: 5759803d02ac5764b9ce296c7e61f097,
+        type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 744584157087484626, guid: 5759803d02ac5764b9ce296c7e61f097,
+        type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 744584157087484626, guid: 5759803d02ac5764b9ce296c7e61f097,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 744584157087484626, guid: 5759803d02ac5764b9ce296c7e61f097,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 744584157087484626, guid: 5759803d02ac5764b9ce296c7e61f097,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7955672456719455154, guid: 5759803d02ac5764b9ce296c7e61f097,
+        type: 3}
+      propertyPath: m_Name
+      value: HoverCraft
+      objectReference: {fileID: 0}
+    m_RemovedComponents:
+    - {fileID: 2530272142615445513, guid: 5759803d02ac5764b9ce296c7e61f097, type: 3}
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 5759803d02ac5764b9ce296c7e61f097, type: 3}
+--- !u!4 &1560058912671182148 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 744584157087484626, guid: 5759803d02ac5764b9ce296c7e61f097,
+    type: 3}
+  m_PrefabInstance: {fileID: 2302247641807316886}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &4438867661113406268
 PrefabInstance:
   m_ObjectHideFlags: 0
