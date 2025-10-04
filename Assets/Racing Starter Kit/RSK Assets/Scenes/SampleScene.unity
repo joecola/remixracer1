@@ -2089,7 +2089,7 @@ GameObject:
   - component: {fileID: 1989118294}
   - component: {fileID: 1989118293}
   m_Layer: 0
-  m_Name: DynamicMusicManager single
+  m_Name: DynamicMusicManager
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -2223,6 +2223,20 @@ MonoBehaviour:
   xmMusicFile: {fileID: 8300000, guid: d3e006ee4d35af544b6773063e53dbd1, type: 3}
   fadeInDuration: 2
   musicSource: {fileID: 1989118293}
+  checkpointSfxSource: {fileID: 0}
+  checkpointSounds:
+  - {fileID: 8300000, guid: 3da28a9dd807d2e42baac06dfaa0b11f, type: 3}
+  - {fileID: 8300000, guid: d18b8bd87f217b8429559c2404e274cb, type: 3}
+  - {fileID: 8300000, guid: dd6118d6a3d4a6b45a46a82e9483ae9b, type: 3}
+  - {fileID: 8300000, guid: a2a0a5b1f1a3a594c970c7df12d6207a, type: 3}
+  - {fileID: 8300000, guid: 5ed47d117ac1c2b419961470b5972eb9, type: 3}
+  - {fileID: 8300000, guid: 79d5a141541c57349a72c71093ea7425, type: 3}
+  - {fileID: 8300000, guid: 74600a92efe514940952c0c5d93c9a6d, type: 3}
+  - {fileID: 8300000, guid: 9dc3b09bae058de4ead72f7995cac218, type: 3}
+  - {fileID: 8300000, guid: 3b0286857e9679041897c0b309d67dda, type: 3}
+  - {fileID: 8300000, guid: 63ba39e36af6c4140a1eea460c17fd68, type: 3}
+  checkpointSoundVolume: 0.8
+  playCheckpointSounds: 1
   channel1Volume: 1
   channel2Volume: 0
   channel3Volume: 0

@@ -12,8 +12,15 @@ namespace SpinMotion
         public AudioClip xmMusicFile;
         public float fadeInDuration = 2f;
         
-        [Header("Audio Source")]
+        [Header("Audio Sources")]
         public AudioSource musicSource; // Single AudioSource for the XM file
+        public AudioSource checkpointSfxSource; // AudioSource for checkpoint sounds
+        
+        [Header("Checkpoint Sound Effects")]
+        [Tooltip("Sounds to play when crossing each checkpoint. Index 0 = Checkpoint 1, Index 1 = Checkpoint 2, etc.")]
+        public AudioClip[] checkpointSounds = new AudioClip[10]; // Support up to 10 checkpoints
+        [Range(0f, 1f)] public float checkpointSoundVolume = 0.8f;
+        public bool playCheckpointSounds = true;
         
         [Header("Channel Volume Control")]
         [Range(0f, 1f)] public float channel1Volume = 1f; // Always on
@@ -36,7 +43,7 @@ namespace SpinMotion
                 gameEvents.CheckpointPassedEvent.AddListener(OnCheckpointPassed);
             }
             
-            SetupAudioSource();
+            SetupAudioSources();
         }
         
         private void OnDestroy()
@@ -48,14 +55,25 @@ namespace SpinMotion
             }
         }
         
-        private void SetupAudioSource()
+        private void SetupAudioSources()
         {
+            // Setup music source
             if (xmMusicFile != null && musicSource != null)
             {
                 musicSource.clip = xmMusicFile;
                 musicSource.loop = true;
                 musicSource.volume = 0f; // Start silent
             }
+            
+            // Setup checkpoint SFX source
+            if (checkpointSfxSource == null)
+            {
+                checkpointSfxSource = gameObject.AddComponent<AudioSource>();
+            }
+            
+            checkpointSfxSource.playOnAwake = false;
+            checkpointSfxSource.volume = checkpointSoundVolume;
+            checkpointSfxSource.spatialBlend = 0f; // 2D sound
         }
         
         private void OnRaceStarted()
@@ -79,6 +97,9 @@ namespace SpinMotion
             
             if (enableDebugLogs) Debug.Log($"Player checkpoint {currentCheckpoint} passed! (Checkpoint #{checkpointNumber})");
             
+            // Play checkpoint sound effect
+            PlayCheckpointSound(checkpointNumber);
+            
             // Fade in channels based on checkpoint
             switch (currentCheckpoint)
             {
@@ -91,6 +112,27 @@ namespace SpinMotion
                 case 3:
                     StartCoroutine(FadeInChannel(4, "Channel 4"));
                     break;
+            }
+        }
+        
+        private void PlayCheckpointSound(int checkpointNumber)
+        {
+            if (!playCheckpointSounds || checkpointSfxSource == null) return;
+            
+            // Check if we have a sound for this checkpoint (array is 0-indexed, checkpointNumber is 1-indexed)
+            int soundIndex = checkpointNumber - 1;
+            
+            if (soundIndex >= 0 && soundIndex < checkpointSounds.Length && checkpointSounds[soundIndex] != null)
+            {
+                checkpointSfxSource.clip = checkpointSounds[soundIndex];
+                checkpointSfxSource.Play();
+                
+                if (enableDebugLogs)
+                    Debug.Log($"Playing checkpoint sound for checkpoint {checkpointNumber}");
+            }
+            else if (enableDebugLogs)
+            {
+                Debug.Log($"No checkpoint sound assigned for checkpoint {checkpointNumber} (index {soundIndex})");
             }
         }
         
@@ -172,6 +214,25 @@ namespace SpinMotion
         {
             masterVolume = volume;
             UpdateMusicVolume();
+        }
+        
+        // Public method to manually test checkpoint sounds
+        [ContextMenu("Test Checkpoint Sound 1")]
+        public void TestCheckpointSound1()
+        {
+            PlayCheckpointSound(1);
+        }
+        
+        [ContextMenu("Test Checkpoint Sound 2")]
+        public void TestCheckpointSound2()
+        {
+            PlayCheckpointSound(2);
+        }
+        
+        [ContextMenu("Test Checkpoint Sound 3")]
+        public void TestCheckpointSound3()
+        {
+            PlayCheckpointSound(3);
         }
         
         // For testing in inspector
