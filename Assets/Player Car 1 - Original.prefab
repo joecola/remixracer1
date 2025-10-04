@@ -304,6 +304,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   car: {fileID: 4978299879913551241}
+  brakeColor: {r: 1, g: 0, b: 0, a: 1}
+  offColor: {r: 0, g: 0, b: 0, a: 1}
 --- !u!1 &1268122332780749318
 GameObject:
   m_ObjectHideFlags: 0
