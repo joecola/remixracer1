@@ -2123,7 +2123,7 @@ AudioSource:
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 0}
   m_PlayOnAwake: 0
-  m_Volume: 0.25
+  m_Volume: 0.498
   m_Pitch: 1
   Loop: 1
   Mute: 0
@@ -2222,25 +2222,26 @@ MonoBehaviour:
   gameEvents: {fileID: 11400000, guid: 53a3a1c43dafc4df88b337434e1a6d28, type: 2}
   musicTracks:
   - {fileID: 8300000, guid: 0131b7eb81224124ab7c486f57314f07, type: 3}
+  - {fileID: 0}
+  - {fileID: 8300000, guid: 5edf6256068cfd447883ae54b4dd24a0, type: 3}
   - {fileID: 8300000, guid: 83c3f883ee1a82a4797323e4cb25a4df, type: 3}
   - {fileID: 8300000, guid: c3415663d5125534d832965829686913, type: 3}
-  - {fileID: 8300000, guid: 5edf6256068cfd447883ae54b4dd24a0, type: 3}
-  - {fileID: 8300000, guid: ba6eb5f1783a7654b94f30964d2d28a7, type: 3}
   - {fileID: 8300000, guid: 1b9083306fdce2d4b84db71868cefb29, type: 3}
+  - {fileID: 8300000, guid: ba6eb5f1783a7654b94f30964d2d28a7, type: 3}
   - {fileID: 8300000, guid: e7b49c3e21e52634fab45f39f5741f4a, type: 3}
   - {fileID: 8300000, guid: 493a5c4bfb360594d8412657e84863b3, type: 3}
   fadeInDuration: 2
   checkpointSfxSource: {fileID: 0}
   checkpointSounds:
-  - {fileID: 8300000, guid: 3da28a9dd807d2e42baac06dfaa0b11f, type: 3}
-  - {fileID: 8300000, guid: d18b8bd87f217b8429559c2404e274cb, type: 3}
-  - {fileID: 8300000, guid: dd6118d6a3d4a6b45a46a82e9483ae9b, type: 3}
-  - {fileID: 8300000, guid: a2a0a5b1f1a3a594c970c7df12d6207a, type: 3}
-  - {fileID: 8300000, guid: 5ed47d117ac1c2b419961470b5972eb9, type: 3}
-  - {fileID: 8300000, guid: 79d5a141541c57349a72c71093ea7425, type: 3}
-  - {fileID: 8300000, guid: 74600a92efe514940952c0c5d93c9a6d, type: 3}
-  - {fileID: 8300000, guid: 9dc3b09bae058de4ead72f7995cac218, type: 3}
-  - {fileID: 8300000, guid: 3b0286857e9679041897c0b309d67dda, type: 3}
+  - {fileID: 8300000, guid: 63ba39e36af6c4140a1eea460c17fd68, type: 3}
+  - {fileID: 8300000, guid: e15f12d4efe85f6469ce0922c36d731b, type: 3}
+  - {fileID: 8300000, guid: d3a1b8f6f970be84d91c0ce48a550e93, type: 3}
+  - {fileID: 8300000, guid: 93d05ff02f4033b448d0da6dbad35fcb, type: 3}
+  - {fileID: 8300000, guid: 4f785b3aee926474c8601c8f41f5802e, type: 3}
+  - {fileID: 8300000, guid: 3d67f0b3a5c8fbf41a15523562ed654b, type: 3}
+  - {fileID: 8300000, guid: f7b1dc110f4b8ce47ad4634bbcb258a7, type: 3}
+  - {fileID: 8300000, guid: ef57226864807da4ea0fd967bfe1541c, type: 3}
+  - {fileID: 8300000, guid: 63ba39e36af6c4140a1eea460c17fd68, type: 3}
   - {fileID: 8300000, guid: 63ba39e36af6c4140a1eea460c17fd68, type: 3}
   checkpointSoundVolume: 0.8
   playCheckpointSounds: 1
@@ -3152,6 +3153,51 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 539262234530294545, guid: 006986cae864f43118a81cd977080b23,
+        type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 42.432056
+      objectReference: {fileID: 0}
+    - target: {fileID: 539262234530294545, guid: 006986cae864f43118a81cd977080b23,
+        type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 104.067955
+      objectReference: {fileID: 0}
+    - target: {fileID: 539262234530294545, guid: 006986cae864f43118a81cd977080b23,
+        type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.2588196
+      objectReference: {fileID: 0}
+    - target: {fileID: 539262234530294545, guid: 006986cae864f43118a81cd977080b23,
+        type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 539262234530294545, guid: 006986cae864f43118a81cd977080b23,
+        type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0.9659257
+      objectReference: {fileID: 0}
+    - target: {fileID: 539262234530294545, guid: 006986cae864f43118a81cd977080b23,
+        type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 539262234530294545, guid: 006986cae864f43118a81cd977080b23,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 150
+      objectReference: {fileID: 0}
+    - target: {fileID: 1435288616599080248, guid: 006986cae864f43118a81cd977080b23,
+        type: 3}
+      propertyPath: m_text
+      value: Start/Finish
+      objectReference: {fileID: 0}
+    - target: {fileID: 1435288616599080248, guid: 006986cae864f43118a81cd977080b23,
+        type: 3}
+      propertyPath: m_ActiveFontFeatures.Array.size
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 1468028400316231065, guid: 006986cae864f43118a81cd977080b23,
         type: 3}
       propertyPath: m_LocalPosition.x
@@ -3190,12 +3236,27 @@ PrefabInstance:
     - target: {fileID: 1741174205107949244, guid: 006986cae864f43118a81cd977080b23,
         type: 3}
       propertyPath: m_LocalPosition.z
-      value: 58.5
+      value: 26.8
+      objectReference: {fileID: 0}
+    - target: {fileID: 2244932404158316258, guid: 006986cae864f43118a81cd977080b23,
+        type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 4
       objectReference: {fileID: 0}
     - target: {fileID: 3187167677302169840, guid: 006986cae864f43118a81cd977080b23,
         type: 3}
       propertyPath: m_Name
       value: Checkpoints
+      objectReference: {fileID: 0}
+    - target: {fileID: 3439454613148808717, guid: 006986cae864f43118a81cd977080b23,
+        type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 58.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 3439454613148808717, guid: 006986cae864f43118a81cd977080b23,
+        type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 67.4
       objectReference: {fileID: 0}
     - target: {fileID: 3742716946666443179, guid: 006986cae864f43118a81cd977080b23,
         type: 3}
