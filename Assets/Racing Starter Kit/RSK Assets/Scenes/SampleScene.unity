@@ -2220,9 +2220,16 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   gameEvents: {fileID: 11400000, guid: 53a3a1c43dafc4df88b337434e1a6d28, type: 2}
-  xmMusicFile: {fileID: 8300000, guid: d3e006ee4d35af544b6773063e53dbd1, type: 3}
+  musicTracks:
+  - {fileID: 8300000, guid: 0131b7eb81224124ab7c486f57314f07, type: 3}
+  - {fileID: 8300000, guid: 83c3f883ee1a82a4797323e4cb25a4df, type: 3}
+  - {fileID: 8300000, guid: c3415663d5125534d832965829686913, type: 3}
+  - {fileID: 8300000, guid: 5edf6256068cfd447883ae54b4dd24a0, type: 3}
+  - {fileID: 8300000, guid: ba6eb5f1783a7654b94f30964d2d28a7, type: 3}
+  - {fileID: 8300000, guid: 1b9083306fdce2d4b84db71868cefb29, type: 3}
+  - {fileID: 8300000, guid: e7b49c3e21e52634fab45f39f5741f4a, type: 3}
+  - {fileID: 8300000, guid: 493a5c4bfb360594d8412657e84863b3, type: 3}
   fadeInDuration: 2
-  musicSource: {fileID: 1989118293}
   checkpointSfxSource: {fileID: 0}
   checkpointSounds:
   - {fileID: 8300000, guid: 3da28a9dd807d2e42baac06dfaa0b11f, type: 3}
@@ -2237,10 +2244,7 @@ MonoBehaviour:
   - {fileID: 8300000, guid: 63ba39e36af6c4140a1eea460c17fd68, type: 3}
   checkpointSoundVolume: 0.8
   playCheckpointSounds: 1
-  channel1Volume: 1
-  channel2Volume: 0
-  channel3Volume: 0
-  channel4Volume: 0
+  masterVolume: 1
   enableDebugLogs: 1
 --- !u!1001 &668482593723379952
 PrefabInstance:

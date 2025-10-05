@@ -8,12 +8,12 @@ namespace SpinMotion
         [Header("Game Events Reference")]
         public GameEvents gameEvents;
         
-        [Header("Music Configuration")]
-        public AudioClip xmMusicFile;
-        public float fadeInDuration = 2f;
+        [Header("8-Track Music System")]
+        [Tooltip("8 WAV tracks that play simultaneously. Track 1 starts at 100%, others fade in with checkpoints.")]
+        public AudioClip[] musicTracks = new AudioClip[8];
+        public float fadeInDuration = 2f; // 2000ms fade in duration
         
         [Header("Audio Sources")]
-        public AudioSource musicSource; // Single AudioSource for the XM file
         public AudioSource checkpointSfxSource; // AudioSource for checkpoint sounds
         
         [Header("Checkpoint Sound Effects")]
@@ -22,18 +22,17 @@ namespace SpinMotion
         [Range(0f, 1f)] public float checkpointSoundVolume = 0.8f;
         public bool playCheckpointSounds = true;
         
-        [Header("Channel Volume Control")]
-        [Range(0f, 1f)] public float channel1Volume = 1f; // Always on
-        [Range(0f, 1f)] public float channel2Volume = 0f; // Fades in at checkpoint 1
-        [Range(0f, 1f)] public float channel3Volume = 0f; // Fades in at checkpoint 2
-        [Range(0f, 1f)] public float channel4Volume = 0f; // Fades in at checkpoint 3
+        [Header("Volume Control")]
+        [Range(0f, 1f)] public float masterVolume = 1f;
         
         [Header("Debug")]
         public bool enableDebugLogs = true;
         
+        // Private variables
+        private AudioSource[] trackAudioSources = new AudioSource[8];
+        private float[] trackVolumes = new float[8]; // Current volume of each track
         private int currentCheckpoint = 0;
         private bool musicStarted = false;
-        private float masterVolume = 1f;
         
         private void Awake()
         {
@@ -41,6 +40,7 @@ namespace SpinMotion
             {
                 gameEvents.RaceStartedEvent.AddListener(OnRaceStarted);
                 gameEvents.CheckpointPassedEvent.AddListener(OnCheckpointPassed);
+                gameEvents.RestartRaceEvent.AddListener(OnRestartRace);
             }
             
             SetupAudioSources();
@@ -52,17 +52,29 @@ namespace SpinMotion
             {
                 gameEvents.RaceStartedEvent.RemoveListener(OnRaceStarted);
                 gameEvents.CheckpointPassedEvent.RemoveListener(OnCheckpointPassed);
+                gameEvents.RestartRaceEvent.RemoveListener(OnRestartRace);
             }
         }
         
         private void SetupAudioSources()
         {
-            // Setup music source
-            if (xmMusicFile != null && musicSource != null)
+            // Create 8 AudioSources for the music tracks
+            for (int i = 0; i < 8; i++)
             {
-                musicSource.clip = xmMusicFile;
-                musicSource.loop = true;
-                musicSource.volume = 0f; // Start silent
+                trackAudioSources[i] = gameObject.AddComponent<AudioSource>();
+                trackAudioSources[i].playOnAwake = false;
+                trackAudioSources[i].loop = true;
+                trackAudioSources[i].spatialBlend = 0f; // 2D sound
+                
+                // Assign the audio clip if available
+                if (i < musicTracks.Length && musicTracks[i] != null)
+                {
+                    trackAudioSources[i].clip = musicTracks[i];
+                }
+                
+                // Initialize volumes: Track 1 at 100%, others at 0%
+                trackVolumes[i] = (i == 0) ? 1f : 0f;
+                trackAudioSources[i].volume = trackVolumes[i] * masterVolume;
             }
             
             // Setup checkpoint SFX source
@@ -78,15 +90,36 @@ namespace SpinMotion
         
         private void OnRaceStarted()
         {
-            if (enableDebugLogs) Debug.Log("Race started - Starting music!");
+            if (enableDebugLogs) Debug.Log("Race started - Starting 8-track music system!");
             
-            if (musicSource != null)
+            // Start all tracks simultaneously
+            for (int i = 0; i < trackAudioSources.Length; i++)
             {
-                musicSource.Play();
-                musicStarted = true;
-                // Start with only channel 1 audible
-                UpdateMusicVolume();
+                if (trackAudioSources[i] != null && trackAudioSources[i].clip != null)
+                {
+                    trackAudioSources[i].Play();
+                }
             }
+            
+            musicStarted = true;
+            currentCheckpoint = 0;
+        }
+        
+        private void OnRestartRace()
+        {
+            // Reset all tracks to initial state
+            for (int i = 0; i < trackVolumes.Length; i++)
+            {
+                trackVolumes[i] = (i == 0) ? 1f : 0f;
+                if (trackAudioSources[i] != null)
+                {
+                    trackAudioSources[i].volume = trackVolumes[i] * masterVolume;
+                }
+            }
+            
+            currentCheckpoint = 0;
+            
+            if (enableDebugLogs) Debug.Log("Race restarted - Music tracks reset to initial state");
         }
         
         private void OnCheckpointPassed(int carRacePositionIndex, int checkpointNumber)
@@ -100,18 +133,10 @@ namespace SpinMotion
             // Play checkpoint sound effect
             PlayCheckpointSound(checkpointNumber);
             
-            // Fade in channels based on checkpoint
-            switch (currentCheckpoint)
+            // Fade in the next track (if available)
+            if (currentCheckpoint <= 7) // We have tracks 0-7, so checkpoint 1-7 fade in tracks 1-7
             {
-                case 1:
-                    StartCoroutine(FadeInChannel(2, "Channel 2"));
-                    break;
-                case 2:
-                    StartCoroutine(FadeInChannel(3, "Channel 3"));
-                    break;
-                case 3:
-                    StartCoroutine(FadeInChannel(4, "Channel 4"));
-                    break;
+                StartCoroutine(FadeInTrack(currentCheckpoint, $"Track {currentCheckpoint + 1}"));
             }
         }
         
@@ -136,11 +161,18 @@ namespace SpinMotion
             }
         }
         
-        private IEnumerator FadeInChannel(int channelNumber, string channelName)
+        private IEnumerator FadeInTrack(int trackIndex, string trackName)
         {
-            if (enableDebugLogs) Debug.Log($"Fading in {channelName}...");
+            if (trackIndex >= trackVolumes.Length || trackAudioSources[trackIndex] == null)
+            {
+                if (enableDebugLogs)
+                    Debug.LogWarning($"Cannot fade in {trackName} - track index {trackIndex} is invalid or AudioSource is null");
+                yield break;
+            }
             
-            float startVolume = GetChannelVolume(channelNumber);
+            if (enableDebugLogs) Debug.Log($"Fading in {trackName}...");
+            
+            float startVolume = trackVolumes[trackIndex];
             float targetVolume = 1f;
             float elapsedTime = 0f;
             
@@ -150,95 +182,119 @@ namespace SpinMotion
                 float progress = elapsedTime / fadeInDuration;
                 float currentVolume = Mathf.Lerp(startVolume, targetVolume, progress);
                 
-                SetChannelVolume(channelNumber, currentVolume);
-                UpdateMusicVolume();
+                trackVolumes[trackIndex] = currentVolume;
+                trackAudioSources[trackIndex].volume = currentVolume * masterVolume;
                 
                 yield return null;
             }
             
-            SetChannelVolume(channelNumber, targetVolume);
-            UpdateMusicVolume();
+            trackVolumes[trackIndex] = targetVolume;
+            trackAudioSources[trackIndex].volume = targetVolume * masterVolume;
             
-            if (enableDebugLogs) Debug.Log($"{channelName} fully faded in!");
-        }
-        
-        private float GetChannelVolume(int channelNumber)
-        {
-            return channelNumber switch
-            {
-                1 => channel1Volume,
-                2 => channel2Volume,
-                3 => channel3Volume,
-                4 => channel4Volume,
-                _ => 0f
-            };
-        }
-        
-        private void SetChannelVolume(int channelNumber, float volume)
-        {
-            switch (channelNumber)
-            {
-                case 1:
-                    channel1Volume = volume;
-                    break;
-                case 2:
-                    channel2Volume = volume;
-                    break;
-                case 3:
-                    channel3Volume = volume;
-                    break;
-                case 4:
-                    channel4Volume = volume;
-                    break;
-            }
-        }
-        
-        private void UpdateMusicVolume()
-        {
-            if (musicSource != null)
-            {
-                // Calculate combined volume from all active channels
-                float combinedVolume = (channel1Volume + channel2Volume + channel3Volume + channel4Volume) / 4f;
-                musicSource.volume = combinedVolume * masterVolume;
-            }
+            if (enableDebugLogs) Debug.Log($"{trackName} fully faded in!");
         }
         
         // Public methods for manual control
-        public void StopMusic()
+        public void StopAllMusic()
         {
-            if (musicSource != null)
-                musicSource.Stop();
+            for (int i = 0; i < trackAudioSources.Length; i++)
+            {
+                if (trackAudioSources[i] != null)
+                {
+                    trackAudioSources[i].Stop();
+                }
+            }
+            musicStarted = false;
         }
         
         public void SetMasterVolume(float volume)
         {
             masterVolume = volume;
-            UpdateMusicVolume();
+            UpdateAllTrackVolumes();
         }
         
-        // Public method to manually test checkpoint sounds
-        [ContextMenu("Test Checkpoint Sound 1")]
-        public void TestCheckpointSound1()
+        private void UpdateAllTrackVolumes()
         {
-            PlayCheckpointSound(1);
+            for (int i = 0; i < trackAudioSources.Length; i++)
+            {
+                if (trackAudioSources[i] != null)
+                {
+                    trackAudioSources[i].volume = trackVolumes[i] * masterVolume;
+                }
+            }
         }
         
-        [ContextMenu("Test Checkpoint Sound 2")]
-        public void TestCheckpointSound2()
+        // Testing methods
+        [ContextMenu("Test Track 1")]
+        public void TestTrack1()
         {
-            PlayCheckpointSound(2);
+            StartCoroutine(FadeInTrack(0, "Track 1"));
         }
         
-        [ContextMenu("Test Checkpoint Sound 3")]
-        public void TestCheckpointSound3()
+        [ContextMenu("Test Track 2")]
+        public void TestTrack2()
         {
-            PlayCheckpointSound(3);
+            StartCoroutine(FadeInTrack(1, "Track 2"));
+        }
+        
+        [ContextMenu("Test Track 3")]
+        public void TestTrack3()
+        {
+            StartCoroutine(FadeInTrack(2, "Track 3"));
+        }
+        
+        [ContextMenu("Test Track 4")]
+        public void TestTrack4()
+        {
+            StartCoroutine(FadeInTrack(3, "Track 4"));
+        }
+        
+        [ContextMenu("Test Track 5")]
+        public void TestTrack5()
+        {
+            StartCoroutine(FadeInTrack(4, "Track 5"));
+        }
+        
+        [ContextMenu("Test Track 6")]
+        public void TestTrack6()
+        {
+            StartCoroutine(FadeInTrack(5, "Track 6"));
+        }
+        
+        [ContextMenu("Test Track 7")]
+        public void TestTrack7()
+        {
+            StartCoroutine(FadeInTrack(6, "Track 7"));
+        }
+        
+        [ContextMenu("Test Track 8")]
+        public void TestTrack8()
+        {
+            StartCoroutine(FadeInTrack(7, "Track 8"));
+        }
+        
+        [ContextMenu("Reset All Tracks")]
+        public void ResetAllTracks()
+        {
+            for (int i = 0; i < trackVolumes.Length; i++)
+            {
+                trackVolumes[i] = (i == 0) ? 1f : 0f;
+                if (trackAudioSources[i] != null)
+                {
+                    trackAudioSources[i].volume = trackVolumes[i] * masterVolume;
+                }
+            }
+            currentCheckpoint = 0;
+            Debug.Log("All tracks reset to initial state");
         }
         
         // For testing in inspector
         private void OnValidate()
         {
-            UpdateMusicVolume();
+            if (Application.isPlaying)
+            {
+                UpdateAllTrackVolumes();
+            }
         }
     }
 }
