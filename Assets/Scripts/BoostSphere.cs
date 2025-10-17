@@ -32,16 +32,41 @@ namespace SpinMotion
 
         private void OnTriggerEnter(Collider other)
         {
-            if (!isActive) return; // Don't activate if on cooldown
+            Debug.Log($"[BoostSphere] Trigger hit by: {other.gameObject.name} (Tag: {other.tag})");
             
-            // Only affect the player car
-            if (!other.CompareTag("Player")) return;
+            if (!isActive)
+            {
+                Debug.Log("[BoostSphere] Not active, on cooldown");
+                return; // Don't activate if on cooldown
+            }
             
-            // Check if the object has a CarController component
-            CarController carController = other.GetComponent<CarController>();
+            // Look for CarController in the hierarchy (works for wheels, body, or any child)
+            CarController carController = other.GetComponentInParent<CarController>();
+            
+            // Also check on the object itself if not found in parent
+            if (carController == null)
+            {
+                carController = other.GetComponent<CarController>();
+            }
+            
+            Debug.Log($"[BoostSphere] CarController found: {(carController != null ? carController.gameObject.name : "None")}");
             
             if (carController != null)
             {
+                Debug.Log($"[BoostSphere] CarController GameObject: {carController.gameObject.name} (Tag: {carController.tag})");
+                
+                // Check if this is the player car (by tag or specifically Player Car 1)
+                bool isPlayer = carController.CompareTag("Player") || 
+                                carController.gameObject.name.Contains("Player Car 1");
+                
+                if (!isPlayer)
+                {
+                    Debug.Log($"[BoostSphere] Not the player car (found: {carController.gameObject.name}), ignoring");
+                    return;
+                }
+                
+                Debug.Log("🚀 [BoostSphere] BOOST ACTIVATED FOR PLAYER!");
+                
                 // Start the boost coroutine
                 StartCoroutine(ApplyBoost(carController));
                 
@@ -54,6 +79,10 @@ namespace SpinMotion
                     // Destroy or disable if not respawning
                     gameObject.SetActive(false);
                 }
+            }
+            else
+            {
+                Debug.LogWarning($"[BoostSphere] No CarController found on {other.gameObject.name} or its parents");
             }
         }
 
